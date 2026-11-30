@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Какая ты фракция</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1428);--ink:light-dark(#0d1a33,#eef2fb);--mute:light-dark(#5a6680,#9fabc6);--blue:#1d4ea8;--blue2:light-dark(#e8eefb,#16244a);--line:light-dark(#d6deef,#24345f);--acc:#ff5a3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--blue);color:#fff;padding:22px max(5vw,16px) 26px}
+.top h1{font:700 clamp(24px,4vw,40px)/1.08 Unbounded,sans-serif;margin:0 0 8px;text-wrap:balance;max-width:900px}
+.top p{margin:0;opacity:.85;max-width:700px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.card{min-height:420px;display:flex;flex-direction:column;max-width:760px;width:100%;margin:0 auto}
+.side{display:none!important}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px}
+.bar{height:6px;background:var(--blue2);border-radius:3px;overflow:hidden;margin-bottom:28px}
+.bar i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.lead{color:var(--mute);font-size:14px;margin:0 0 6px}
+.q{font:500 clamp(20px,2.6vw,28px)/1.25 Unbounded,sans-serif;margin:0 0 26px;text-wrap:balance}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;text-align:left;min-height:48px;padding:10px 16px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.opts button:hover{border-color:var(--blue)}
+.opts button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.opts button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;flex:none;opacity:.7}
+.nav{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{font:600 15px "Golos Text",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--blue);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--blue);color:#fff}
+.btn[disabled]{opacity:.35;cursor:default}
+.side{position:sticky;top:20px}
+.comp{background:var(--blue2);border-radius:16px;padding:14px}
+.comp svg{display:block;width:100%;height:auto}
+.mini{display:grid;gap:5px;margin-top:12px}
+.mini div{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:8px;font-size:13px;align-items:center}
+.mini i{display:block;height:6px;border-radius:3px;transition:width .4s}
+.mini span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:var(--mute);margin:10px 4px 0}
+.res{grid-column:1/-1;display:none}
+.res.show{display:block}
+.res h2{font:700 clamp(26px,4vw,44px)/1.05 Unbounded,sans-serif;margin:0 0 6px;text-wrap:balance}
+.res h3{font:700 clamp(20px,2.6vw,28px)/1.15 Unbounded,sans-serif;margin:48px 0 6px}
+.res .sub{color:var(--mute);margin:0 0 22px;max-width:720px}
+.shot{width:100%;max-width:1000px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:14px}
+.rows{max-width:720px;margin:28px 0 0;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:12px;align-items:center}
+.row .t{height:12px;background:var(--blue2);border-radius:6px;overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:6px}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.desc{max-width:720px;margin-top:22px;padding:16px 18px;border-left:4px solid var(--blue);background:var(--blue2);border-radius:0 10px 10px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.legend .you{width:3px;height:14px;border-radius:2px;background:var(--acc)}
+.items{display:grid;gap:4px;max-width:980px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 24px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.it p{margin:0;font-size:15px}
+.it small{display:block;color:var(--mute);font-size:13px}
+.trk{position:relative;height:58px}
+.trk .ax{position:absolute;left:0;right:0;top:4px;bottom:16px;border-left:1px solid var(--line);border-right:1px solid var(--line);background:linear-gradient(90deg,transparent calc(50% - .5px),var(--line) calc(50% - .5px),var(--line) calc(50% + .5px),transparent calc(50% + .5px))}
+.trk .d{position:absolute;width:12px;height:12px;border-radius:50%;margin-left:-6px;border:2px solid var(--bg)}
+.trk .u{position:absolute;top:0;bottom:12px;width:3px;margin-left:-1.5px;background:var(--acc);border-radius:2px}
+.trk .lb{position:absolute;bottom:-4px;font-size:11px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);max-width:760px;margin-top:22px}
+.msg{font-size:14px;color:var(--mute);min-height:1.4em}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1;max-width:360px;margin:0 auto;width:100%}.card{min-height:0}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 3.5em}.row .t{grid-column:1/-1;order:3}.it{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bar i,#me,.mini i{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Какую программу вы бы написали для России после Путина?</h1>
+  <p>21 тезис для будущей программы. Отвечайте, а в конце увидите себя на политических координатах — рядом с теми фракциями «Мирной России», чьи позиции ближе всего к вашим.</p>
+</header>
+
+<main class="wrap" id="main">
+  <section class="card" id="quiz">
+    <div class="prog"><span id="cnt">Тезис 1 из 21</span><span id="blk"></span></div>
+    <div class="bar"><i id="pbar" style="width:0"></i></div>
+    <p class="lead">В программу «Мирной России» я бы записал(а):</p>
+    <p class="q" id="qt"></p>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="btn" id="back">Назад</button>
+      <button class="btn" id="skip">Пропустить</button>
+    </div>
+  </section>
+
+  <aside class="side" id="side">
+    <div class="comp">
+      <svg id="cmp" viewBox="0 0 400 400" role="img" aria-label="Политические координаты фракций"></svg>
+      <div class="mini" id="mini"></div>
+    </div>
+    <p class="hint">Ваша точка смещается к фракциям, чьи позиции ближе к вашим.</p>
+  </aside>
+
+  <section class="res" id="res">
+    <p class="lead">Ваша фракция</p>
+    <h2 id="rName"></h2>
+    <p class="sub" id="rSub"></p>
+    <img class="shot" id="shot" alt="Картинка с результатом теста">
+    <div class="nav">
+      <button class="btn pri" id="dl" hidden>Скачать картинку</button>
+      <a class="btn" id="tw" target="_blank" rel="noopener">Твитнуть</a>
+      <button class="btn" id="again">Пройти заново</button>
+    </div>
+    <p class="msg" id="msg"></p>
+    <div class="desc" id="rDesc"></div>
+    <div class="rows" id="rows"></div>
+
+    <h3>Как отвечали фракции</h3>
+    <p class="sub">Точка — типичная позиция фракции, коралловая черта — ваш ответ. Слева «полностью не согласны», справа «полностью согласны».</p>
+    <div class="legend" id="legend"></div>
+    <div class="items" id="items"></div>
+
+  </section>
+</main>
+
+
+<canvas id="cv" width="1200" height="675" hidden></canvas>
+
+<script>
+{
+const qs = [
+  "Россия должна стать парламентской республикой: правительство формирует парламентское большинство, президент — с ограниченными полномочиями.",
+  "Большая часть налогов должна оставаться в регионах и городах — даже если бедные регионы будут получать меньше из центра.",
+  "Для преодоления наследия режима лучше подходит комиссия правды и примирения, чем массовые уголовные процессы.",
+  "Стратегическая цель внешней политики — сближение с Евросоюзом вплоть до членства.",
+  "Крупные госкорпорации нужно приватизировать на открытых конкурентных аукционах.",
+  "Пенсионный возраст нужно вернуть к прежнему уровню, даже если для этого придётся поднять налоги.",
+  "Минимальная зарплата должна быть привязана к медианной и заметно вырасти — даже если это тяжело для малого бизнеса.",
+  "Малый бизнес должен платить минимальные налоги, а проверки — стать редким исключением.",
+  "Медицина должна быть полностью бесплатной и государственной, без платных услуг в госклиниках.",
+  "Главный приоритет социальной политики — поддержка многодетных семей: жильё, выплаты, налоговые льготы.",
+  "Нужен закон о профилактике домашнего насилия с охранными ордерами.",
+  "Отпуск по уходу за ребёнком должен делиться между родителями, и часть его должна быть только для отцов.",
+  "В избирательных списках партий должно быть не меньше 40% женщин.",
+  "Однополые пары должны иметь возможность зарегистрировать партнёрство с правами на наследство, опеку и посещение в больнице.",
+  "Нужен общий закон против дискриминации — по полу, национальности, ориентации, возрасту и инвалидности.",
+  "Хранение наркотиков для личного употребления должно перестать быть уголовным преступлением: лечение вместо тюрьмы.",
+  "У трудовых мигрантов должен быть простой легальный путь к работе, а затем и к гражданству.",
+  "Государство должно быть строго светским: без религиозных предметов в школах и госфинансирования конфессий.",
+  "Школа должна воспитывать уважение к семье, вере и культурным традициям народов России.",
+  "Церкви и религиозные общины должны получать господдержку на социальную работу — хосписы, приюты, помощь бедным.",
+  "Защита природы и климата важнее быстрого экономического роста."
+];
+const blocks = [[0,"Государство"],[4,"Экономика"],[9,"Семья и гендер"],[13,"Права и свободы"],[17,"Ценности"]];
+
+// оси компаса: вклад каждого тезиса (знак = в какую сторону тянет согласие)
+const econKey = [0,.4,0,0, 1,-1,-1,1,-1, 0,0,0,0, 0,0,0,0, 0,0,0,-.3];
+const emanKey = [0,0,0,0, 0,0,0,0,0, -.7,1,1,1, 1,1,.7,.6, 1,-1,-.8,0];
+
+const facs = [
+  {id:"lib", name:"Либеральная фракция", short:"Либеральная", lbl:"Либералы", col:"#e8a800",
+   d:"Свобода, рынок и сильные институты: независимые суды, настоящая федерация с деньгами в регионах, приватизация госкорпораций, низкие налоги и минимум проверок для малого бизнеса, курс на Европу."},
+  {id:"cd", name:"Христианско-демократическая фракция", short:"Христианско-демократическая", lbl:"Христианские демократы", col:"#2f7fd8",
+   d:"Демократия, опирающаяся на христианскую этику: поддержка семьи, школа, уважающая традиции, примирение через правду, а не месть, и церковь, свободная от государства, но участвующая в социальной работе."},
+  {id:"fem", name:"Феминистская фракция", short:"Феминистская", lbl:"Феминистки", col:"#9b3fd0",
+   d:"Равенство как часть демократии: закон о домашнем насилии, отпуск по уходу, который делят оба родителя, равное представительство женщин в политике и сильная социальная сфера."},
+  {id:"lgbt", name:"ЛГБТ-фракция", short:"ЛГБТ", lbl:"ЛГБТ", col:"#16a36f",
+   d:"Россия, где закон одинаков для всех: регистрация партнёрств, общий антидискриминационный закон, светское государство и гуманная политика вместо уголовного преследования."},
+  {id:"left", name:"Левая фракция", short:"Левая", lbl:"Левые", col:"#d6281f",
+   d:"Социальное государство: бесплатная медицина, достойная минимальная зарплата, пенсионный возраст как раньше, госконтроль над стратегическими отраслями и солидарность бедных регионов с богатыми."}
+];
+
+// демо: средние позиции фракций по тезисам (−1 … +1), порядок lib, cd, fem, lgbt, left
+const demoMeans = [
+  [.4,.3,.6,.5,.7],[.8,.5,.2,.4,-.3],[.3,.8,-.1,-.1,0],[.8,.4,.5,.7,.1],
+  [.8,.2,-.4,.1,-.9],[-.7,.4,.5,.1,.9],[-.7,.2,.6,.2,.9],[.9,.5,-.1,.3,-.4],[-.6,.3,.6,.3,.8],
+  [0,.9,-.2,-.3,.4],[.3,.1,1,.8,.6],[0,-.4,1,.5,.5],[-.6,-.5,1,.4,.4],
+  [.5,-.7,.7,1,.5],[.2,-.2,.9,1,.7],[.5,-.6,.4,.5,.4],[.4,-.2,.5,.5,.6],
+  [.4,-.7,.8,.8,.7],[-.1,.9,-.5,-.6,-.2],[.3,1,-.3,-.4,-.2],[-.3,.2,.5,.5,.5]
+];
+
+const scale = [["Полностью не согласен(на)",-1],["Скорее не согласен(на)",-.5],["Затрудняюсь",0],["Скорее согласен(на)",.5],["Полностью согласен(на)",1]];
+const snap = x => Math.max(-1, Math.min(1, Math.round(x*2)/2));
+
+function makeDemo(){
+  let s = 20261130;
+  const rnd = () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const gauss = () => Math.sqrt(-2*Math.log(rnd()+1e-9)) * Math.cos(2*Math.PI*rnd());
+  const out = [];
+  facs.forEach((f,fi) => {
+    for (let n = 0; n < 60; n++){
+      const lean = gauss()*.25; // у каждого человека свой общий «радикализм»
+      out.push({f:fi, a: demoMeans.map(m => snap(m[fi]*(1+lean) + gauss()*.42))});
+    }
+  });
+  return out;
+}
+
+let people = [], isDemo = true;
+function axisPos(a, key){
+  let s = 0, w = 0;
+  a.forEach((v,i) => { if (key[i] && v !== null){ s += key[i]*v; w += Math.abs(key[i]); } });
+  return w ? s/w : 0;
+}
+let ext = {x:1, y:1};
+function setPeople(list, demo){
+  people = list; isDemo = demo;
+  people.forEach(p => { p.x = axisPos(p.a, econKey); p.y = axisPos(p.a, emanKey); });
+  ext.x = Math.max(...people.map(p => Math.abs(p.x)), .2) * 1.08;
+  ext.y = Math.max(...people.map(p => Math.abs(p.y)), .2) * 1.08;
+  facs.forEach((f,fi) => {
+    const m = people.filter(p => p.f === fi);
+    f.n = m.length;
+    f.cx = m.length ? m.reduce((s,p) => s+p.x, 0)/m.length : 0;
+    f.cy = m.length ? m.reduce((s,p) => s+p.y, 0)/m.length : 0;
+    f.mean = qs.map((_,i) => { const v = m.map(p => p.a[i]).filter(x => x !== null); return v.length ? v.reduce((a,b) => a+b, 0)/v.length : null; });
+  });
+}
+
+let ans = new Array(qs.length).fill(null);
+let cur = 0;
+
+// близость к каждому человеку: сумма квадратов расхождений по отвеченным тезисам
+function pull(){
+  const w = people.map(p => {
+    let d = 0;
+    ans.forEach((v,i) => { if (v !== null && p.a[i] !== null) d += (v - p.a[i])**2; });
+    return d;
+  });
+  const dmin = Math.min(...w);
+  const k = w.map(d => Math.exp(-(d - dmin)/1.6));
+  const t = k.reduce((a,b) => a+b, 0);
+  let x = 0, y = 0;
+  const sh = facs.map(() => 0);
+  people.forEach((p,i) => { x += k[i]*p.x; y += k[i]*p.y; sh[p.f] += k[i]; });
+  // доли нормируем на размер фракции, чтобы большая фракция не выигрывала числом
+  const adj = sh.map((s,i) => facs[i].n ? s/facs[i].n : 0);
+  const at = adj.reduce((a,b) => a+b, 0) || 1;
+  return {x: x/t, y: y/t, sh: adj.map(s => s/at)};
+}
+
+// ---- компас на странице ----
+const cmp = document.getElementById("cmp");
+const px = x => 200 + x/ext.x*170, py = y => 200 - y/ext.y*170;
+function drawCompass(){
+  cmp.innerHTML =
+    `<rect x="30" y="30" width="340" height="340" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+     <line x1="30" y1="200" x2="370" y2="200" stroke="currentColor" stroke-opacity=".3"/>
+     <line x1="200" y1="30" x2="200" y2="370" stroke="currentColor" stroke-opacity=".3"/>
+     <g font-family="Golos Text,sans-serif" font-size="12" fill="currentColor" opacity=".7" text-anchor="middle">
+       <text x="200" y="20">Эмансипация</text><text x="200" y="392">Традиции</text>
+       <text x="12" y="204" transform="rotate(-90 12 200)">Левые</text><text x="388" y="196" transform="rotate(90 388 200)">Рынок</text>
+     </g>` +
+    people.map(p => `<circle cx="${px(p.x).toFixed(1)}" cy="${py(p.y).toFixed(1)}" r="2.4" fill="${facs[p.f].col}" opacity=".4"/>`).join("") +
+    facs.filter(f => f.n).map(f => `<circle cx="${px(f.cx)}" cy="${py(f.cy)}" r="7" fill="${f.col}" stroke="#fff" stroke-width="2"/>
+       <text x="${Math.min(Math.max(px(f.cx),70),330)}" y="${py(f.cy)+(f.id==="lgbt"?-14:22)}" font-family="Golos Text,sans-serif" font-size="12" font-weight="600" fill="currentColor" text-anchor="middle" paint-order="stroke" stroke="var(--blue2)" stroke-width="4">${f.lbl}</text>`).join("") +
+    `<g id="me" style="transition:transform .45s ease" transform="translate(200 200)">
+       <circle r="12" fill="#ff5a3c" stroke="#fff" stroke-width="3"/>
+       <text y="-18" font-family="Unbounded,sans-serif" font-size="12" font-weight="700" fill="#ff5a3c" text-anchor="middle" paint-order="stroke" stroke="var(--blue2)" stroke-width="4">Вы</text></g>`;
+  cmp.style.color = "var(--ink)";
+  update();
+}
+const mini = document.getElementById("mini");
+function update(){
+  const r = pull();
+  document.getElementById("me").setAttribute("transform", `translate(${px(r.x).toFixed(1)} ${py(r.y).toFixed(1)})`);
+  mini.innerHTML = facs.map((f,i) => `<div><span><i style="width:${(r.sh[i]*100).toFixed(1)}%;background:${f.col}"></i></span><span>${Math.round(r.sh[i]*100)}%</span></div>`).join("");
+  mini.querySelectorAll("div").forEach((d,i) => d.title = facs[i].name);
+  return r;
+}
+
+const qt = document.getElementById("qt"), opts = document.getElementById("opts");
+function render(){
+  qt.textContent = qs[cur];
+  document.getElementById("cnt").textContent = `Тезис ${cur+1} из ${qs.length}`;
+  document.getElementById("blk").textContent = blocks.filter(b => b[0] <= cur).pop()[1];
+  document.getElementById("pbar").style.width = (cur/qs.length*100) + "%";
+  opts.innerHTML = scale.map((s,i) => `<button data-v="${s[1]}" class="${ans[cur]===s[1]?"on":""}"><b>${i+1}</b>${s[0]}</button>`).join("");
+  document.getElementById("back").disabled = cur === 0;
+}
+function pick(v){
+  ans[cur] = v;
+  update();
+  if (cur < qs.length-1){ cur++; render(); } else finish();
+}
+opts.addEventListener("click", e => { const b = e.target.closest("button"); if (b) pick(+b.dataset.v); });
+document.getElementById("back").onclick = () => { if (cur > 0){ cur--; render(); } };
+document.getElementById("skip").onclick = () => pick(null);
+document.addEventListener("keydown", e => {
+  if (document.getElementById("res").classList.contains("show")) return;
+    const n = +e.key; if (n >= 1 && n <= 5) pick(scale[n-1][1]);
+  if (e.key === "ArrowLeft" && cur > 0){ cur--; render(); }
+});
+
+let blob = null, best = null, top = 0, done = false;
+async function finish(){
+  done = true;
+  const r = pull();
+  const order = facs.map((f,i) => [f, r.sh[i]]).filter(o => o[0].n).sort((a,b) => b[1]-a[1]);
+  [best, top] = order[0];
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("side").style.display = "none";
+  document.getElementById("res").classList.add("show");
+  document.getElementById("rName").textContent = best.name;
+  document.getElementById("rName").style.color = best.col;
+  document.getElementById("rSub").textContent = order[1]
+    ? `Совпадение ${Math.round(top*100)}%. Следом идёт ${order[1][0].short.toLowerCase()} фракция — ${Math.round(order[1][1]*100)}%.`
+    : `Совпадение ${Math.round(top*100)}%.`;
+  document.getElementById("rDesc").textContent = best.d;
+  document.getElementById("rows").innerHTML = order.map(([f,s]) =>
+    `<div class="row"><span>${f.name}</span><span class="t"><i style="width:${s*100}%;background:${f.col}"></i></span><span>${Math.round(s*100)}%</span></div>`).join("");
+  const txt = `Прошёл тест «Какую программу вы бы написали для России после Путина?» — по ответам я ближе всего к фракции «${best.short}» в «Мирной России» (${Math.round(top*100)}%).`;
+  document.getElementById("tw").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(location.origin + location.pathname);
+  renderItems();
+  try { await document.fonts.load("700 40px Unbounded"); await document.fonts.load("500 20px 'Golos Text'"); } catch(e){}
+  draw(r, order);
+  scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderItems(){
+  document.getElementById("legend").innerHTML = facs.filter(f => f.n).map(f => `<span><i style="background:${f.col}"></i>${f.lbl}</span>`).join("") + `<span><i class="you"></i>Вы</span>`;
+  const fl = facs.filter(f => f.n);
+  document.getElementById("items").innerHTML = qs.map((q,i) => {
+    const pos = v => ((v + 1) / 2 * 100).toFixed(1);
+    const dots = fl.map((f,j) => f.mean[i] === null ? "" :
+      `<i class="d" title="${f.lbl}: ${f.mean[i].toFixed(2)}" style="left:${pos(f.mean[i])}%;top:${4 + j*8}px;background:${f.col}"></i>`).join("");
+    const you = ans[i] === null ? "" : `<i class="u" style="left:${pos(ans[i])}%"></i>`;
+    const blk = blocks.find(b => b[0] === i);
+    return `<div class="it"><p>${blk ? `<small>${blk[1]}</small>` : ""}${q}</p>
+      <div class="trk"><div class="ax"></div>${dots}${you}<span class="lb" style="left:0">против</span><span class="lb" style="right:0">за</span></div></div>`;
+  }).join("");
+}
+
+function draw(r, order){
+  const c = document.getElementById("cv"), g = c.getContext("2d");
+  const W = 1200, H = 675;
+  g.fillStyle = "#fff"; g.fillRect(0,0,W,H);
+  g.fillStyle = "#1d4ea8"; g.fillRect(0,0,W,14); g.fillRect(0,H-14,W,14);
+  g.textAlign = "left";
+
+  g.fillStyle = "#5a6680"; g.font = "500 22px 'Golos Text'";
+  g.fillText("Моя фракция в «Мирной России»", 60, 84);
+  g.fillStyle = best.col; g.font = "700 50px Unbounded";
+  const words = best.short.split(/(?<=-)|\s/);
+  let line = "", y = 148;
+  for (const w of words){
+    const t = line + w;
+    if (g.measureText(t).width > 480 && line){ g.fillText(line, 60, y); y += 58; line = w; }
+    else line = t;
+  }
+  g.fillText(line, 60, y);
+  g.fillStyle = "#0d1a33"; g.font = "500 26px 'Golos Text'";
+  g.fillText(`совпадение ${Math.round(top*100)}%`, 60, y + 46);
+
+  let by = Math.max(y + 100, 300);
+  g.font = "500 19px 'Golos Text'";
+  for (const [f,s] of order){
+    g.fillStyle = "#0d1a33"; g.fillText(f.short, 60, by);
+    g.textAlign = "right"; g.fillText(Math.round(s*100) + "%", 540, by); g.textAlign = "left";
+    g.fillStyle = "#e8eefb"; rr(g, 60, by+10, 480, 12, 6);
+    g.fillStyle = f.col; rr(g, 60, by+10, Math.max(12, 480*s), 12, 6);
+    by += 54;
+  }
+
+  const S = 520, X0 = 620, Y0 = 60, cx = X0 + S/2, cy = Y0 + S/2, k = S/2*0.88;
+  const mx = x => cx + x/ext.x*k, my = yy => cy - yy/ext.y*k;
+  g.fillStyle = "#f3f6fd"; g.fillRect(X0,Y0,S,S);
+  g.strokeStyle = "#c4cee4"; g.lineWidth = 2; g.strokeRect(X0,Y0,S,S);
+  g.beginPath(); g.moveTo(X0,cy); g.lineTo(X0+S,cy); g.moveTo(cx,Y0); g.lineTo(cx,Y0+S); g.stroke();
+  g.fillStyle = "#5a6680"; g.font = "500 16px 'Golos Text'"; g.textAlign = "center";
+  g.fillText("Эмансипация", cx, Y0-12); g.fillText("Традиции", cx, Y0+S+26);
+  g.save(); g.translate(X0-14, cy); g.rotate(-Math.PI/2); g.fillText("Левые", 0, 0); g.restore();
+  g.save(); g.translate(X0+S+14, cy); g.rotate(Math.PI/2); g.fillText("Рынок", 0, 0); g.restore();
+  g.globalAlpha = .4;
+  for (const p of people){ g.fillStyle = facs[p.f].col; g.beginPath(); g.arc(mx(p.x), my(p.y), 3.4, 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+  for (const f of facs.filter(f => f.n)){
+    g.fillStyle = f.col; g.strokeStyle = "#fff"; g.lineWidth = 3;
+    g.beginPath(); g.arc(mx(f.cx), my(f.cy), 10, 0, 7); g.fill(); g.stroke();
+    g.font = "600 15px 'Golos Text'"; g.lineWidth = 5; g.strokeStyle = "#f3f6fd";
+    const lx = Math.min(Math.max(mx(f.cx), X0+85), X0+S-85);
+    const ly = my(f.cy) + (f.id === "lgbt" ? -20 : 30);
+    g.strokeText(f.lbl, lx, ly); g.fillStyle = "#0d1a33"; g.fillText(f.lbl, lx, ly);
+  }
+  const ux = mx(r.x), uy = my(r.y);
+  g.fillStyle = "#ff5a3c"; g.strokeStyle = "#fff"; g.lineWidth = 4;
+  g.beginPath(); g.arc(ux, uy, 16, 0, 7); g.fill(); g.stroke();
+  g.font = "700 18px Unbounded"; g.lineWidth = 5; g.strokeStyle = "#f3f6fd";
+  g.strokeText("Я", ux, uy - 26); g.fillStyle = "#ff5a3c"; g.fillText("Я", ux, uy - 26);
+  g.textAlign = "left";
+
+  g.fillStyle = "#8a94ab"; g.font = "400 15px 'Golos Text'";
+  g.fillText("«Какую программу вы бы написали для России после Путина?»", 60, H-36);
+
+  c.toBlob(b => { blob = b; document.getElementById("shot").src = URL.createObjectURL(b); }, "image/png");
+}
+function rr(g,x,y,w,h,r){ g.beginPath(); g.roundRect ? g.roundRect(x,y,w,h,r) : g.rect(x,y,w,h); g.fill(); }
+
+const dl = document.getElementById("dl"), msg = document.getElementById("msg");
+dl.hidden = false;
+msg.textContent = "";
+dl.onclick = () => {
+  if (!blob) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `frakciya-${best.id}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+function restart(){
+  ans = new Array(qs.length).fill(null); cur = 0; done = false;
+  document.getElementById("res").classList.remove("show");
+  document.getElementById("quiz").style.display = "";
+  document.getElementById("side").style.display = "";
+  update(); render();
+}
+document.getElementById("again").onclick = restart;
+
+setPeople(makeDemo(), true);
+drawCompass();
+render();
+}
+</script>
+</body>
+</html>
