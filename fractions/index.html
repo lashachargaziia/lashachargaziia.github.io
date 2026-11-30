@@ -4,11 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Какая ты фракция</title>
+<meta name="description" content="21 тезис для программы России после Путина — узнайте, к какой фракции «Мирной России» вы ближе всего.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lashachargaziia.github.io/frakcii/">
+<meta property="og:title" content="Какую программу вы бы написали для России после Путина?">
+<meta property="og:description" content="21 тезис — и вы узнаете, к какой фракции «Мирной России» вы ближе всего.">
+<meta property="og:image" content="https://lashachargaziia.github.io/frakcii/img/main.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /*
+VOICE: лёгкий, игривый, но честный политический тест — как листовка, а не как анкета соцопроса
+IDEA: бюллетень / программа партии; вокруг вас — облака позиций фракций, точка тянется к самым похожим
+PICTURE: живой компас: облака участников пяти фракций и точка «Вы», которая ползёт к похожим ответам
+COLOUR and TYPE: бело-сине-белый (антивоенный флаг): белый фон, синие поля #1d4ea8, коралловая точка #ff5a3c; Unbounded + Golos Text
+LAYOUT: вопрос слева крупно, компас справа; на телефоне компас сверху, вопрос под ним; в конце — разбор по тезисам
 */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1428);--ink:light-dark(#0d1a33,#eef2fb);--mute:light-dark(#5a6680,#9fabc6);--blue:#1d4ea8;--blue2:light-dark(#e8eefb,#16244a);--line:light-dark(#d6deef,#24345f);--acc:#ff5a3c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -45,7 +59,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",
 .hint{font-size:13px;color:var(--mute);margin:10px 4px 0}
 .res{grid-column:1/-1;display:none}
 .res.show{display:block}
-.res h2{font:700 clamp(26px,4vw,44px)/1.05 Unbounded,sans-serif;margin:0 0 6px;text-wrap:balance}
+.res h2{font:700 clamp(22px,3.4vw,36px)/1.1 Unbounded,sans-serif;margin:0 0 6px;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto}
 .res h3{font:700 clamp(20px,2.6vw,28px)/1.15 Unbounded,sans-serif;margin:48px 0 6px}
 .res .sub{color:var(--mute);margin:0 0 22px;max-width:720px}
 .shot{width:100%;max-width:1000px;border-radius:14px;border:1px solid var(--line);display:block;margin-bottom:14px}
@@ -55,6 +69,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",
 .row .t i{display:block;height:100%;border-radius:6px}
 .row span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .desc{max-width:720px;margin-top:22px;padding:16px 18px;border-left:4px solid var(--blue);background:var(--blue2);border-radius:0 10px 10px 0}
+.join{display:flex;flex-wrap:wrap;gap:10px;max-width:980px}
+.join a{font:600 15px "Golos Text",sans-serif;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--c);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.join a i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.join a.top{background:var(--c);color:#fff}
+.join a.top i{background:#fff}
+.join .soon{font:600 15px "Golos Text",sans-serif;min-height:48px;padding:0 18px;border-radius:10px;border:2px dashed var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:10px}
+.join .soon i{width:12px;height:12px;border-radius:50%;background:var(--c);opacity:.5;flex:none}
+.join a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0 18px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
@@ -109,12 +131,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",
     <img class="shot" id="shot" alt="Картинка с результатом теста">
     <div class="nav">
       <button class="btn pri" id="dl" hidden>Скачать картинку</button>
-      <a class="btn" id="tw" target="_blank" rel="noopener">Твитнуть</a>
+      <a class="btn" id="tw" target="_blank" rel="noopener">Поделиться в X</a>
+      <a class="btn" id="fb" target="_blank" rel="noopener">Поделиться в Facebook</a>
+      <button class="btn" id="ig">Для Instagram</button>
       <button class="btn" id="again">Пройти заново</button>
     </div>
     <p class="msg" id="msg"></p>
     <div class="desc" id="rDesc"></div>
     <div class="rows" id="rows"></div>
+
+    <h3>Вступить во фракцию</h3>
+    <p class="sub">Нашли свою — или хотите в соседнюю? Каждая кнопка ведёт на страницу фракции.</p>
+    <div class="join" id="join"></div>
 
     <h3>Как отвечали фракции</h3>
     <p class="sub">Точка — типичная позиция фракции, коралловая черта — ваш ответ. Слева «полностью не согласны», справа «полностью согласны».</p>
@@ -130,54 +158,56 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",
 <script>
 {
 const qs = [
-  "Россия должна стать парламентской республикой: правительство формирует парламентское большинство, президент — с ограниченными полномочиями.",
-  "Большая часть налогов должна оставаться в регионах и городах — даже если бедные регионы будут получать меньше из центра.",
-  "Для преодоления наследия режима лучше подходит комиссия правды и примирения, чем массовые уголовные процессы.",
-  "Стратегическая цель внешней политики — сближение с Евросоюзом вплоть до членства.",
-  "Крупные госкорпорации нужно приватизировать на открытых конкурентных аукционах.",
-  "Пенсионный возраст нужно вернуть к прежнему уровню, даже если для этого придётся поднять налоги.",
-  "Минимальная зарплата должна быть привязана к медианной и заметно вырасти — даже если это тяжело для малого бизнеса.",
-  "Малый бизнес должен платить минимальные налоги, а проверки — стать редким исключением.",
-  "Медицина должна быть полностью бесплатной и государственной, без платных услуг в госклиниках.",
-  "Главный приоритет социальной политики — поддержка многодетных семей: жильё, выплаты, налоговые льготы.",
-  "Нужен закон о профилактике домашнего насилия с охранными ордерами.",
-  "Отпуск по уходу за ребёнком должен делиться между родителями, и часть его должна быть только для отцов.",
-  "В избирательных списках партий должно быть не меньше 40% женщин.",
-  "Однополые пары должны иметь возможность зарегистрировать партнёрство с правами на наследство, опеку и посещение в больнице.",
-  "Нужен общий закон против дискриминации — по полу, национальности, ориентации, возрасту и инвалидности.",
-  "Хранение наркотиков для личного употребления должно перестать быть уголовным преступлением: лечение вместо тюрьмы.",
-  "У трудовых мигрантов должен быть простой легальный путь к работе, а затем и к гражданству.",
-  "Государство должно быть строго светским: без религиозных предметов в школах и госфинансирования конфессий.",
-  "Школа должна воспитывать уважение к семье, вере и культурным традициям народов России.",
-  "Церкви и религиозные общины должны получать господдержку на социальную работу — хосписы, приюты, помощь бедным.",
-  "Защита природы и климата важнее быстрого экономического роста."
+  "Россия должна стать парламентской республикой и отказаться от сильной президентской власти.",
+  "Большая часть налогов должна оставаться в регионах, а не перераспределяться между ними — даже если некоторые регионы станут заметно беднее.",
+  "Народы и регионы России должны иметь право на самоопределение — вплоть до выхода из федерации.",
+  "Россия должна стремиться к сближению с Евросоюзом.",
+  "Люстрации необходимы, чтобы Россия могла стать свободной и демократической страной.",
+  "После окончания войны в Украине ветеранов необходимо амнистировать и реинтегрировать ради общего примирения.",
+  "Главное для восстановления экономики после войны — снижение налогов для бизнеса, приватизация госкомпаний и развитие частной инициативы.",
+  "Богатые должны платить больше налогов, чем бедные: прогрессивное налогообложение необходимо усилить.",
+  "Доходы от продажи нефти и газа должны в равной степени распределяться между всеми россиянами.",
+  "Пенсионный возраст необходимо вернуть к прежнему уровню, даже если для этого придется повысить налоги.",
+  "Медицина и образование в России должны быть полностью бесплатными и гарантироваться каждому.",
+  "Трудовую миграцию в Россию необходимо жестко ограничивать.",
+  "Хранение легких наркотиков для личного употребления должно быть декриминализировано.",
+  "Свобода слова должна распространяться в том числе на высказывания, которые могут быть оскорбительны для каких-то групп.",
+  "Феминистская и ЛГБТ повестки отвлекают от главного: остановки войны и построения демократии.",
+  "«Закон о профилактике домашнего насилия» должен быть принят.",
+  "В парламенте и правительстве необходимо установить гендерные квоты.",
+  "Признание «ЛГБТ-движения» экстремистским и «закон об ЛГБТ пропаганде» необходимо отменить.",
+  "Однополые пары должны иметь возможность вступить в брак или зарегистрировать партнерство в России.",
+  "Христианская этика должна стать основой для построения новой России.",
+  "Церковь не должна получать государственного финансирования."
 ];
-const blocks = [[0,"Государство"],[4,"Экономика"],[9,"Семья и гендер"],[13,"Права и свободы"],[17,"Ценности"]];
+const blocks = [[0,"Государство"],[4,"После войны"],[6,"Экономика"],[11,"Общество"],[14,"Гендер и ЛГБТ"],[19,"Религия"]];
 
 // оси компаса: вклад каждого тезиса (знак = в какую сторону тянет согласие)
-const econKey = [0,.4,0,0, 1,-1,-1,1,-1, 0,0,0,0, 0,0,0,0, 0,0,0,-.3];
-const emanKey = [0,0,0,0, 0,0,0,0,0, -.7,1,1,1, 1,1,.7,.6, 1,-1,-.8,0];
+const econKey = [.3,.4,0,0, 0,0, 1,-1,-.8,-1,-1, 0,0,0, 0,0,0,0,0, 0,0];
+const emanKey = [0,0,.4,0, 0,0, 0,0,0,0,0, -.6,.6,0, -1,1,1,1,1, -1,1];
 
+const shareBase = "https://lashachargaziia.github.io/frakcii/";
 const facs = [
-  {id:"lib", name:"Либеральная фракция", short:"Либеральная", lbl:"Либералы", col:"#e8a800",
-   d:"Свобода, рынок и сильные институты: независимые суды, настоящая федерация с деньгами в регионах, приватизация госкорпораций, низкие налоги и минимум проверок для малого бизнеса, курс на Европу."},
-  {id:"cd", name:"Христианско-демократическая фракция", short:"Христианско-демократическая", lbl:"Христианские демократы", col:"#2f7fd8",
-   d:"Демократия, опирающаяся на христианскую этику: поддержка семьи, школа, уважающая традиции, примирение через правду, а не месть, и церковь, свободная от государства, но участвующая в социальной работе."},
-  {id:"fem", name:"Феминистская фракция", short:"Феминистская", lbl:"Феминистки", col:"#9b3fd0",
-   d:"Равенство как часть демократии: закон о домашнем насилии, отпуск по уходу, который делят оба родителя, равное представительство женщин в политике и сильная социальная сфера."},
-  {id:"lgbt", name:"ЛГБТ-фракция", short:"ЛГБТ", lbl:"ЛГБТ", col:"#16a36f",
-   d:"Россия, где закон одинаков для всех: регистрация партнёрств, общий антидискриминационный закон, светское государство и гуманная политика вместо уголовного преследования."},
-  {id:"left", name:"Левая фракция", short:"Левая", lbl:"Левые", col:"#d6281f",
-   d:"Социальное государство: бесплатная медицина, достойная минимальная зарплата, пенсионный возраст как раньше, госконтроль над стратегическими отраслями и солидарность бедных регионов с богатыми."}
+  {id:"lib", url:"" /* ссылка на страницу фракции — вставить */, name:"Либеральная фракция", short:"Либеральная", lbl:"Либералы", col:"#e8a800",
+   d:"Свобода, рынок и сильные институты: парламентская республика, настоящая федерация с деньгами в регионах, снижение налогов и приватизация госкомпаний, широкая свобода слова и курс на Европу."},
+  {id:"cd", url:"https://t.me/peacefulrussia_party/352", name:"Христианско-демократическая фракция", short:"Христианско-демократическая", lbl:"Христианские демократы", col:"#2f7fd8",
+   d:"Демократия, опирающаяся на христианскую этику: примирение после войны вместо мести, единая страна, уважение к вере и традициям и общество, в котором церковь остаётся важной."},
+  {id:"fem", url:"" /* ссылка на страницу фракции — вставить */, name:"Феминистская фракция", short:"Феминистская", lbl:"Феминистки", col:"#9b3fd0",
+   d:"Равенство как часть демократии: закон о домашнем насилии в первую очередь, гендерные квоты в парламенте и правительстве, бесплатные медицина и образование, светское государство."},
+  {id:"lgbt", url:"https://t.me/peacefulrussia_party/384", name:"ЛГБТ-фракция", short:"ЛГБТ", lbl:"ЛГБТ", col:"#16a36f",
+   d:"Россия, где закон одинаков для всех: отмена «экстремистских» законов, брак или партнёрство для однополых пар, светское государство и гуманная политика вместо уголовного преследования."},
+  {id:"left", url:"https://left-faction.pages.dev/", name:"Левая фракция", short:"Левая", lbl:"Левые", col:"#d6281f",
+   d:"Социальное государство: прогрессивные налоги, нефтегазовые доходы — всем поровну, прежний пенсионный возраст, бесплатные медицина и образование, солидарность между регионами."}
 ];
 
 // демо: средние позиции фракций по тезисам (−1 … +1), порядок lib, cd, fem, lgbt, left
 const demoMeans = [
-  [.4,.3,.6,.5,.7],[.8,.5,.2,.4,-.3],[.3,.8,-.1,-.1,0],[.8,.4,.5,.7,.1],
-  [.8,.2,-.4,.1,-.9],[-.7,.4,.5,.1,.9],[-.7,.2,.6,.2,.9],[.9,.5,-.1,.3,-.4],[-.6,.3,.6,.3,.8],
-  [0,.9,-.2,-.3,.4],[.3,.1,1,.8,.6],[0,-.4,1,.5,.5],[-.6,-.5,1,.4,.4],
-  [.5,-.7,.7,1,.5],[.2,-.2,.9,1,.7],[.5,-.6,.4,.5,.4],[.4,-.2,.5,.5,.6],
-  [.4,-.7,.8,.8,.7],[-.1,.9,-.5,-.6,-.2],[.3,1,-.3,-.4,-.2],[-.3,.2,.5,.5,.5]
+  [.4,.3,.6,.5,.7],[.8,.5,.2,.4,-.3],[-.2,-.7,.4,.3,.5],[.9,.5,.6,.7,.2],
+  [.6,.1,.6,.6,.5],[.1,.7,-.5,-.3,.5],
+  [.9,.3,-.4,.1,-.9],[-.5,.3,.6,.4,1],[-.2,.2,.4,.2,.7],[-.7,.4,.5,.1,.9],[-.4,.4,.7,.4,1],
+  [.1,.4,-.6,-.6,-.5],[.5,-.6,.4,.6,.4],[.7,.1,-.7,-.7,-.2],
+  [.4,.5,-.9,-1,.1],[.2,.1,1,.7,.6],[-.6,-.5,1,.4,.4],[.8,0,.9,1,.8],[.5,-.6,.8,1,.6],
+  [-.3,1,-.6,-.6,-.5],[.5,-.5,.8,.8,.7]
 ];
 
 const scale = [["Полностью не согласен(на)",-1],["Скорее не согласен(на)",-.5],["Затрудняюсь",0],["Скорее согласен(на)",.5],["Полностью согласен(на)",1]];
@@ -270,6 +300,7 @@ function update(){
   return r;
 }
 
+// ---- вопросы ----
 const qt = document.getElementById("qt"), opts = document.getElementById("opts");
 function render(){
   qt.textContent = qs[cur];
@@ -293,6 +324,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowLeft" && cur > 0){ cur--; render(); }
 });
 
+// ---- результат ----
 let blob = null, best = null, top = 0, done = false;
 async function finish(){
   done = true;
@@ -311,8 +343,14 @@ async function finish(){
   document.getElementById("rows").innerHTML = order.map(([f,s]) =>
     `<div class="row"><span>${f.name}</span><span class="t"><i style="width:${s*100}%;background:${f.col}"></i></span><span>${Math.round(s*100)}%</span></div>`).join("");
   const txt = `Прошёл тест «Какую программу вы бы написали для России после Путина?» — по ответам я ближе всего к фракции «${best.short}» в «Мирной России» (${Math.round(top*100)}%).`;
-  document.getElementById("tw").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(location.origin + location.pathname);
+  const shareUrl = shareBase + "r/" + best.id + ".html";
+  document.getElementById("tw").href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(txt) + "&url=" + encodeURIComponent(shareUrl);
+  document.getElementById("fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(shareUrl);
   renderItems();
+  document.getElementById("join").innerHTML = order.map(([f], n) =>
+    f.url
+      ? `<a href="${f.url}" target="_blank" rel="noopener" class="${n === 0 ? "top" : ""}" style="--c:${f.col}"><i></i>${f.name}</a>`
+      : `<span class="soon" style="--c:${f.col}"><i></i>${f.name} · скоро</span>`).join("");
   try { await document.fonts.load("700 40px Unbounded"); await document.fonts.load("500 20px 'Golos Text'"); } catch(e){}
   draw(r, order);
   scrollTo({top:0, behavior:"smooth"});
@@ -341,12 +379,15 @@ function draw(r, order){
 
   g.fillStyle = "#5a6680"; g.font = "500 22px 'Golos Text'";
   g.fillText("Моя фракция в «Мирной России»", 60, 84);
-  g.fillStyle = best.col; g.font = "700 50px Unbounded";
+  g.fillStyle = best.col;
   const words = best.short.split(/(?<=-)|\s/);
-  let line = "", y = 148;
+  let size = 46;
+  g.font = `700 ${size}px Unbounded`;
+  while (size > 24 && Math.max(...words.map(w => g.measureText(w).width)) > 500){ size -= 2; g.font = `700 ${size}px Unbounded`; }
+  let line = "", y = 140;
   for (const w of words){
     const t = line + w;
-    if (g.measureText(t).width > 480 && line){ g.fillText(line, 60, y); y += 58; line = w; }
+    if (g.measureText(t).width > 500 && line){ g.fillText(line, 60, y); y += size * 1.15; line = w; }
     else line = t;
   }
   g.fillText(line, 60, y);
@@ -397,6 +438,7 @@ function draw(r, order){
 }
 function rr(g,x,y,w,h,r){ g.beginPath(); g.roundRect ? g.roundRect(x,y,w,h,r) : g.rect(x,y,w,h); g.fill(); }
 
+// ---- скачивание ----
 const dl = document.getElementById("dl"), msg = document.getElementById("msg");
 dl.hidden = false;
 msg.textContent = "";
@@ -406,6 +448,17 @@ dl.onclick = () => {
   a.href = URL.createObjectURL(blob);
   a.download = `frakciya-${best.id}.png`;
   document.body.appendChild(a); a.click(); a.remove();
+};
+
+document.getElementById("ig").onclick = async () => {
+  if (!blob) return;
+  const file = new File([blob], `frakciya-${best.id}.png`, {type: "image/png"});
+  if (navigator.canShare && navigator.canShare({files: [file]})){
+    try { await navigator.share({files: [file]}); return; }
+    catch(e){ if (e.name === "AbortError") return; }
+  }
+  dl.click();
+  msg.textContent = "Картинка скачана — опубликуйте её в Instagram в сторис или посте.";
 };
 
 function restart(){
