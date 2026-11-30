@@ -350,7 +350,7 @@ async function finish(){
   document.getElementById("join").innerHTML = order.map(([f], n) =>
     f.url
       ? `<a href="${f.url}" target="_blank" rel="noopener" class="${n === 0 ? "top" : ""}" style="--c:${f.col}"><i></i>${f.name}</a>`
-      : `<span class="soon" style="--c:${f.col}"><i></i>${f.name} · скоро</span>`).join("");
+      : `<span class="soon" style="--c:${f.col}"><i></i>${f.name}</span>`).join("");
   try { await document.fonts.load("700 40px Unbounded"); await document.fonts.load("500 20px 'Golos Text'"); } catch(e){}
   draw(r, order);
   scrollTo({top:0, behavior:"smooth"});
