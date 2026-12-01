@@ -120,7 +120,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",
     <p class="lead">В программу «Мирной России» я бы записал(а):</p>
     <p class="q" id="qt"></p>
     <div class="opts" id="opts"></div>
-    <button class="imp" id="imp" aria-pressed="false"><span>★</span> Этот вопрос важен для меня</button>
+    <button class="imp" id="imp" aria-pressed="false"><span>★</span> Этот вопрос очень важен для меня</button>
     <div class="nav">
       <button class="btn" id="back">Назад</button>
       <button class="btn" id="skip">Пропустить</button>
@@ -208,7 +208,7 @@ const facs = [
   {id:"lgbt", url:"https://t.me/peacefulrussia_party/384", name:"ЛГБТ-фракция", short:"ЛГБТ", lbl:"ЛГБТ", col:"#16a36f",
    d:"Россия, где закон одинаков для всех: отмена «экстремистских» законов, брак или партнёрство для однополых пар, светское государство и гуманная политика вместо уголовного преследования."},
   {id:"left", url:"https://left-faction.pages.dev/", name:"Левая фракция", short:"Левая", lbl:"Левые", col:"#d6281f",
-   d:"Социальное государство: прогрессивные налоги, нефтегазовые доходы — всем поровну, прежний пенсионный возраст, бесплатные медицина и образование, солидарность между регионами."}
+   d:"Социальное государство: прогрессивные налоги, бесплатные здравоохранение и образование, достойные условия труда, пенсии и пособия."}
 ];
 
 // демо: средние позиции фракций по тезисам (−1 … +1), порядок lib, cd, fem, lgbt, left
@@ -413,7 +413,7 @@ function draw(r, order){
     else line = t;
   }
   g.fillText(line, L, y);
-  if (!tall){ g.fillStyle = "#0d1a33"; g.font = "500 26px 'Golos Text'"; g.fillText(`совпадение ${Math.round(top*100)}%`, L, y + 46); }
+  if (!tall){ g.fillStyle = "#0d1a33"; g.font = "500 26px 'Golos Text'"; g.fillText(`Совпадение ${Math.round(top*100)}%`, L, y + 46); }
   const headEnd = y;
 
   if (!tall){
