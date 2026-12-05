@@ -17,13 +17,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/*
-VOICE: лёгкий, игривый, но честный политический тест — как листовка, а не как анкета соцопроса
-IDEA: бюллетень / программа партии; вокруг вас — облака позиций фракций, точка тянется к самым похожим
-PICTURE: живой компас: облака участников пяти фракций и точка «Вы», которая ползёт к похожим ответам
-COLOUR and TYPE: бело-сине-белый (антивоенный флаг): белый фон, синие поля #1d4ea8, коралловая точка #ff5a3c; Unbounded + Golos Text
-LAYOUT: вопрос слева крупно, компас справа; на телефоне компас сверху, вопрос под ним; в конце — разбор по тезисам
-*/
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1428);--ink:light-dark(#0d1a33,#eef2fb);--mute:light-dark(#5a6680,#9fabc6);--blue:#1d4ea8;--blue2:light-dark(#e8eefb,#16244a);--line:light-dark(#d6deef,#24345f);--acc:#ff5a3c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -123,7 +116,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",
     <p class="lead">В программу «Мирной России» я бы записал(а):</p>
     <p class="q" id="qt"></p>
     <div class="opts" id="opts"></div>
-    <button class="imp" id="imp" aria-pressed="false"><span>★</span> Этот вопрос важен для меня</button>
+    <button class="imp" id="imp" aria-pressed="false"><span>★</span> Этот вопрос очень важен для меня</button>
     <div class="nav">
       <button class="btn" id="back">Назад</button>
       <button class="btn" id="skip">Пропустить</button>
@@ -311,10 +304,8 @@ function update(){
   mini.querySelectorAll("div").forEach((d,i) => d.title = facs[i].name);
   return r;
 }
-
-// ---- вопросы ----
+  
 const qt = document.getElementById("qt"), opts = document.getElementById("opts");
-// высота вопроса = высоте самого длинного, чтобы кнопки ответов не прыгали
 function fitQuestionHeight(){
   if (!qt.offsetWidth) return;
   const keep = qt.textContent;
@@ -531,7 +522,6 @@ function draw(r, order){
 }
 function rr(g,x,y,w,h,r){ g.beginPath(); g.roundRect ? g.roundRect(x,y,w,h,r) : g.rect(x,y,w,h); g.fill(); }
 
-// ---- скачивание ----
 const dl = document.getElementById("dl"), msg = document.getElementById("msg");
 dl.hidden = false;
 msg.textContent = "";
